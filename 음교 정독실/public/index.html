@@ -548,6 +548,12 @@
 
     let authToken = localStorage.getItem('gnu_token') || null;
 
+    // 이전 버전이 브라우저에 남긴 민감 정보(깃허브 토큰, 관리자 플래그) 정리
+    try {
+        localStorage.removeItem('gnu_github_token');
+        localStorage.removeItem('is_admin_mode');
+    } catch(e) {}
+
     let REQUIRED_WEEKLY_MINUTES = 420; 
     let DAILY_MAX_LECTURE_MINUTES = 210; 
     const START_HOUR = 0; 
